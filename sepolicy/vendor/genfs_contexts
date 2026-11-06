@@ -16,8 +16,8 @@ genfscon sysfs /devices/platform/soc/c175000.i2c/i2c-1/1-0030/leds/button-backli
 # Touch nav buttons
 genfscon sysfs /devices/virtual/tp_device/tp_button/button_enable                           u:object_r:sysfs_touch_nav_buttons:s0
 
-# Touch keypad
-genfscon sysfs /devices/soc/c175000.i2c/i2c-1/1-0020/input/input1 u:object_r:sysfs_touch_keypad:s0
+# Athena touch keypad (4.19); inputN is allocated dynamically.
+genfscon sysfs /devices/platform/soc/c175000.i2c/i2c-1/1-0020/input u:object_r:sysfs_touch_keypad:s0
 
 # Wakeup-source statistics read by system_suspend. Label stable parent
 # directories so dynamically allocated wakeupN names inherit sysfs_wakeup.

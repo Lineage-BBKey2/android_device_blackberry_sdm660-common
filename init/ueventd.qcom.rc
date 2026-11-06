@@ -347,3 +347,6 @@ firmware_directories /vendor/firmware_mnt/image/
 # macloader permissions
 /dev/block/by-name/traceability   0640    root    system
 /dev/block/by-name/boardid        0640    root    system
+
+# Athena capacitive keyboard touchpad (kernel 4.19).
+/sys/devices/platform/soc/c175000.i2c/i2c-1/1-0020/input/input*    turn_off    0660    system    system
