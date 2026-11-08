@@ -149,11 +149,6 @@ service thermal-engine /system/vendor/bin/thermal-engine
    socket thermal-send-rule stream 0660 system system
    group root
 
-service time_daemon /system/vendor/bin/time_daemon
-   class late_start
-   user root
-   group root
-
 service adsprpcd_root /vendor/bin/adsprpcd
    class main
    user media
