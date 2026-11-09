@@ -16,6 +16,11 @@
 
 COMMON_PATH := device/blackberry/sdm660-common
 
+# The early-init tmpfs mount needs a mount point in the system-as-root image.
+# Create the directory only; /metadata continues to use the existing tmpfs.
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/rootdir/metadata-placeholder:$(TARGET_COPY_OUT_ROOT)/metadata/.placeholder
+
 # Enable updating of APEXes
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
