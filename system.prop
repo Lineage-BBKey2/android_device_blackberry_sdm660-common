@@ -138,11 +138,14 @@ ro.hwui.text_large_cache_height=2048
 #set maximum supported adapter voltage
 persist.chg.max_volt_mv=9000
 
-# Use fourteen voice volume steps
-ro.config.vc_call_vol_steps=14
+# Voice-call level count is configured in common.mk.
 
-# Use thirty media volume steps
-ro.config.media_vol_steps=30
+# Fifteen media intervals: sixteen positions including mute and maximum.
+# MUSIC curves compensate the first audible step for the smaller range.
+ro.config.media_vol_steps=15
+
+# Seven alarm intervals: eight positions when the minimum is zero.
+ro.config.alarm_vol_steps=7
 
 # Note: Notification and ring volume steps cannot be set here. Instead, they are set in 
 # device/blackberry/[athena or luna]/overlay/frameworks/base/core/res/res/values/config.xml.

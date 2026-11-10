@@ -16,6 +16,9 @@
 
 COMMON_PATH := device/blackberry/sdm660-common
 
+# Ten cellular voice levels for Athena and Luna (gain indices 9..0).
+PRODUCT_SYSTEM_PROPERTIES += ro.config.vc_call_vol_steps=10
+
 # Enable updating of APEXes
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
@@ -102,9 +105,15 @@ PRODUCT_PACKAGES += \
     libsndmonitor \
     libspkrprot
 
-# Common Audio configs
+# Common audio configs. A product may supply its own volume curves.
+ifneq ($(wildcard $(DEVICE_PATH)/configs/audio/audio_policy_volumes.xml),)
+PRODUCT_COPY_FILES += \
+    $(filter-out $(COMMON_PATH)/configs/audio/audio_policy_volumes.xml:%, \
+        $(call find-copy-subdir-files,*,$(COMMON_PATH)/configs/audio/,$(TARGET_COPY_OUT_VENDOR)/etc))
+else
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(COMMON_PATH)/configs/audio/,$(TARGET_COPY_OUT_VENDOR)/etc)
+endif
 
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/a2dp_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_audio_policy_configuration.xml \
