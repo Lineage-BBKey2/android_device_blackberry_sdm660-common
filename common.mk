@@ -448,6 +448,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += \
     telephony-ext
 
+# Recovery installation on normal Android boot.
+# applypatch also installs the vendor_flash_recovery init service.
+PRODUCT_PACKAGES += \
+    applypatch
+
 # Update engine
 PRODUCT_PACKAGES += \
     update_engine \
