@@ -229,6 +229,20 @@ service ppd /system/vendor/bin/mm-pp-dpps
     socket pps stream 0660 system system
     disabled
 
+# Apply the saved CABL choice through the one-shot vendor command helper.
+# Property changes restart the previous helper before applying the latest choice.
+service cabl-enable /vendor/bin/cabl-mode
+    class late_start
+    user system
+    group system graphics
+    oneshot
+    disabled
+
+# The default comes from vendor.prop; persistent choices (including off) win.
+# Gate both boot restoration and later changes on completed normal boot.
+on property:sys.boot_completed=1 && property:persist.vendor.display.cabl.mode=*
+    restart cabl-enable
+
 on property:init.svc.vendor.qcrild=stopped
     stop vendor.radio-config-1-1-wrapper
 

@@ -170,8 +170,13 @@ persist.vendor.data.mode=concurrent
 vendor.display.enable_default_color_mode=1
 #Display Properties as per treble compliance
 vendor.gralloc.enable_fb_ubwc=1
-#Property for cabl
-ro.vendor.display.cabl=0
+# CABL backend trial; the existing daemon uses this vendor gate.
+ro.vendor.display.cabl=2
+# Identical retail calibration supplied for Athena ACQ160 and Luna ACT575.
+vendor.display.cabl.config=1
+vendor.display.cabl.config_path=/vendor/etc/CABLConfig.xml
+# Trial-only parser diagnostics; remove after validating the calibration.
+vendor.display.cabl.config_print=0
 
 # DRM
 drm.service.enabled=true
@@ -269,3 +274,6 @@ vendor.usb.rndis.func.name=rndis_bam
 # Use the QTI AIDL gadget HAL and create its FunctionFS MTP endpoint.
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=1
+
+# CABL initial strength. A saved user choice is restored over this default.
+persist.vendor.display.cabl.mode=High

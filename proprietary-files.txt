@@ -363,7 +363,8 @@ vendor/bin/pm-proxy|42383b9163716d8e6d81f0516e9cf09f22ea8b06
 vendor/bin/pm-service|b0a5d3491615ef9a237d93a393082105e3c0097c
 vendor/lib64/libperipheral_client.so|9bfd41e276e16b8f7c6808f3d87531fc5be4cdd5
 
-# Display calibration - from retail ACQ160
+# Display calibration - from retail ACQ160 (CABL XML also matches Luna ACT575)
+vendor/etc/CABLConfig.xml|d57c2d6067e8a2748df97cd87157e6b4fa5cded4
 vendor/etc/qdcm_calib_data_Livata_video_mode_dsi_panel.xml
 vendor/etc/qdcm_calib_data_Synaptics_video_mode_dsi_panel.xml
 
@@ -376,6 +377,9 @@ vendor/lib64/vendor.display.color@1.0.so|f80b69b96c3ff6a1eb865740de95f67c67be785
 vendor/lib64/vendor.display.color@1.1.so|61e072efa368bf2795d1c8b0e9962471d60905de
 vendor/lib64/vendor.display.color@1.2.so|ca979992335c75885e341e51b939afd856f5b64f
 vendor/lib64/vendor.display.postproc@1.0.so|8ec8b1c4764eda08ed1154f3487ef0a8f0ad5345
+
+# CABL command client - from PIE9
+vendor/bin/ppd|7a9dca753371c88d4c32912f64a56d82ee71d4d4
 
 # QCC - from FP3 - 6.A.031.2
 system_ext/lib64/libqcc.so|869b683bb19acff628571703d7531d7de40247d1

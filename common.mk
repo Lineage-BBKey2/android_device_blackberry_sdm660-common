@@ -515,3 +515,7 @@ PRODUCT_PACKAGES += \
     libhidl_shim_full \
     libutils-v33 \
     libcutils_shim
+
+# Apply the saved content-adaptive backlight choice through the vendor client.
+PRODUCT_SOONG_NAMESPACES += $(COMMON_PATH)
+PRODUCT_PACKAGES += cabl-mode

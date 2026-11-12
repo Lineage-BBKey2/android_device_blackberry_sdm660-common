@@ -21,3 +21,7 @@ vendor_public_prop(vendor_touchkeypad_prop);
 
 # FocalTech host-side DT2W compatibility mode
 vendor_public_prop(vendor_focaltech_host_dt2w_prop);
+
+# One CABL request property; state is read by the app and written by the helper.
+vendor_public_prop(vendor_bb_cabl_mode_prop)
+vendor_restricted_prop(vendor_bb_cabl_state_prop)

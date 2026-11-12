@@ -13,6 +13,9 @@
 /data/system/fingerprint(/.*)?                                u:object_r:gx_fpd_data_file:s0
 /(vendor|system/vendor)/bin/gx_fpd                            u:object_r:gx_fpd_exec:s0
 
+# CABL one-shot HIDL command client
+/(vendor|system/vendor)/bin/ppd                                 u:object_r:cabl_ppd_exec:s0
+
 # MAC Loader
 /(vendor|system/vendor)/bin/vendor.blackberry.macloader         u:object_r:macloader_exec:s0
 
@@ -41,3 +44,6 @@
 
 # Widevine
 /(vendor|system/vendor)/bin/hw/android.hardware.drm@1.0-service.widevine        u:object_r:hal_drm_widevine_exec:s0
+
+# CABL mode helper and the existing ppd client share the confined client domain.
+/(vendor|system/vendor)/bin/cabl-mode    u:object_r:cabl_ppd_exec:s0

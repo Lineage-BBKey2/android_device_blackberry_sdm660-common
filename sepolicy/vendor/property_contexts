@@ -46,3 +46,8 @@ persist.vendor.focaltech.host_dt2w               u:object_r:vendor_focaltech_hos
 
 # Custom prop to enable selecting zram compression algorithm
 persist.vendor.key2.zram.compressor     u:object_r:vendor_default_prop:s0
+
+# CABL controls: separate from the broad vendor_display_prop namespace.
+persist.vendor.display.cabl.mode u:object_r:vendor_bb_cabl_mode_prop:s0 exact enum off Low Medium High
+vendor.display.cabl.applied      u:object_r:vendor_bb_cabl_state_prop:s0 exact string
+vendor.display.cabl.state        u:object_r:vendor_bb_cabl_state_prop:s0 exact enum applying applied error

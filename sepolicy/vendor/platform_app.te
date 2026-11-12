@@ -5,3 +5,8 @@ set_prop(platform_app, vendor_focaltech_host_dt2w_prop)
 
 # DeviceSettings checks for this FocalTech-only node before showing the switch.
 allow platform_app sysfs_touch_wake_gesture:file getattr;
+
+# Existing platform-signed DeviceSettings apps, without a shared-UID migration.
+# Only this single request property is writable; applied state remains read-only.
+set_prop(platform_app, vendor_bb_cabl_mode_prop)
+get_prop(platform_app, vendor_bb_cabl_state_prop)
