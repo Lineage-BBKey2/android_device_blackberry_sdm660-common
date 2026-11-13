@@ -51,3 +51,6 @@ persist.vendor.key2.zram.compressor     u:object_r:vendor_default_prop:s0
 persist.vendor.display.cabl.mode u:object_r:vendor_bb_cabl_mode_prop:s0 exact enum off Low Medium High
 vendor.display.cabl.applied      u:object_r:vendor_bb_cabl_state_prop:s0 exact string
 vendor.display.cabl.state        u:object_r:vendor_bb_cabl_state_prop:s0 exact enum applying applied error
+
+# QTI A2DP trial
+ro.vendor.audio.qti_a2dp_offload u:object_r:vendor_audio_qti_a2dp_prop:s0 exact bool

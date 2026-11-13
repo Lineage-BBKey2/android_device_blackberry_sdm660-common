@@ -641,3 +641,21 @@ vendor/lib64/libevent_observer.so
 #->_vendor
 vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so
 vendor/lib/vendor.qti.hardware.qteeconnector@1.0.so
+
+# QTI A2DP clients and Bluetooth firmware: exact tim-ecoder ad4e45b03284 payloads.
+vendor/lib/btaudio_offload_if.so|752c3e774c1585f7842ecbd85180365d85fc789f
+vendor/lib/libbluetooth_audio_session_qti.so|9a86488113e10594e0a3d4a36b436c6b7fd59317
+vendor/lib/libbluetooth_audio_session_qti_2_1.so|d9f83086774e22c8a09b02fa87850fae7382fdf1
+vendor/lib64/btaudio_offload_if.so|c2bdf81405cd78c382b6bef5b54d4fbc3fcb610d
+vendor/lib64/libbluetooth_audio_session_qti.so|2522b02b4da4411513fb7ffc404a36bbdf32df6f
+vendor/lib64/libbluetooth_audio_session_qti_2_1.so|3fa42d26b85d291364933c05b8f4a6bc077e531d
+vendor/bt_firmware/image/apbtfw11.tlv|7f928172fb6e1527933d738bf876c4c730a5b39e
+vendor/bt_firmware/image/apnv11.bin|c4af3461edfa5deb0b223b10bb562bee3129fe73
+vendor/bt_firmware/image/crbtfw21.tlv|7f928172fb6e1527933d738bf876c4c730a5b39e
+vendor/bt_firmware/image/crnv21.bin|b3dd3756d527a4f41c3a42a75fc23764612c75c8
+vendor/bt_firmware/image/apbtfw10.tlv|7f583b8aaf6b85bab1b859babe0de7b705943762
+vendor/bt_firmware/image/apnv10.bin|c0ac1faddd39e074d04a4a3b325e4e58f6c132a4
+vendor/bt_firmware/image/crbtfw11.tlv|f193a794af5e7ea2c19273554f4e8232ee475b55
+vendor/bt_firmware/image/crbtfw20.tlv|a43292a957679f6b9258d23935dcd0afc78e430b
+vendor/bt_firmware/image/crnv11.bin|552c1c1cb74a757f9510102798ffc6d01cb91180
+vendor/bt_firmware/image/crnv20.bin|15bae82457c4ce17f76658543e77078120902592

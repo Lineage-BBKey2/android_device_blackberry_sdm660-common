@@ -47,3 +47,6 @@
 
 # CABL mode helper and the existing ppd client share the confined client domain.
 /(vendor|system/vendor)/bin/cabl-mode    u:object_r:cabl_ppd_exec:s0
+
+# QTI A2DP trial
+/vendor/bt_firmware/image(/.*)? u:object_r:bt_firmware_file:s0

@@ -20,7 +20,8 @@ persist.vendor.audio.hifi.int_codec=true
 persist.vendor.audio.hw.binder.size_kbyte=1024
 persist.vendor.audio.ras.enabled=false
 persist.vendor.bt.a2dp_offload_cap=sbc-aptx-aptxhd-aac
-persist.vendor.bt.aac_frm_ctl.enabled=true
+# The SDM660 DSP does not support the optional AAC frame-size control.
+persist.vendor.bt.aac_frm_ctl.enabled=false
 ro.af.client_heap_size_kbyte=7168
 ro.bluetooth.a2dp_offload.supported=true
 ro.vendor.audio.sdk.fluencetype=fluence
@@ -277,3 +278,6 @@ vendor.usb.use_gadget_hal=1
 
 # CABL initial strength. A saved user choice is restored over this default.
 persist.vendor.display.cabl.mode=High
+
+# SDM660 QTI DSP A2DP integration (stack and audio-provider capability gate).
+ro.vendor.audio.qti_a2dp_offload=1
