@@ -104,6 +104,9 @@ ro.qualcomm.cabl=0
 #
 persist.fuse_sdcard=true
 
+# Enable kernel-backed I/O for eligible shared-storage files.
+persist.sys.fuse.passthrough.enable=true
+
 #
 #snapdragon value add features
 #
