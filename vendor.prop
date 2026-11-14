@@ -276,8 +276,8 @@ vendor.usb.rndis.func.name=rndis_bam
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=1
 
-# CABL initial strength. A saved user choice is restored over this default.
-persist.vendor.display.cabl.mode=High
+# CABL is off by default; users can opt in through Display settings.
+persist.vendor.display.cabl.mode=off
 
 # SDM660 QTI DSP A2DP integration (stack and audio-provider capability gate).
 ro.vendor.audio.qti_a2dp_offload=1

@@ -35,7 +35,7 @@ void Log(const std::string& text) {
     __android_log_print(ANDROID_LOG_INFO, "cabl-mode", "%s", text.c_str());
 }
 std::string Current() {
-    return android::base::GetProperty(kMode, "High");
+    return android::base::GetProperty(kMode, "off");
 }
 bool Latest() {
     if (Current() == requested) return true;
@@ -153,7 +153,8 @@ bool WaitValue(const std::string& query, const std::string& expected,
     Reply reply;
     while (Clock::now() < end && Latest()) {
         reply = Call(query);
-        if (reply.Has(expected) && !reply.Has("Failure") && Clock::now() >= notBefore) return true;
+        if (reply.Has(expected) && !reply.Has("Failure") &&
+                !reply.Has("Command Failure") && Clock::now() >= notBefore) return true;
         std::this_thread::sleep_for(250ms);
     }
     if (Latest()) {
@@ -168,26 +169,41 @@ bool WaitValue(const std::string& query, const std::string& expected,
     }
     return false;
 }
+bool ConfigureStrength() {
+    if (!Latest() || !Command("cabl:on") ||
+        !Command("cabl:set " + requested) ||
+        !WaitValue("cabl:get", requested, 8s)) return false;
+    const auto status = Call("cabl:status");
+    if (status.Has("Failure") || status.Has("Command Failure")) return false;
+    if (status.Has("running")) return true;
+    if (status.Has("stopped")) {
+        // The daemon retains and accepts strength changes while processing is
+        // paused, for example below its calibrated brightness threshold. The
+        // strength readback above confirms configuration, not active dimming.
+        Log("Strength " + requested + " confirmed; CABL processing is currently stopped");
+        return true;
+    }
+    Log("Strength readback matched, but CABL processing status was not recognized");
+    return false;
+}
 bool Start() {
-    if (!Latest() || !Command("cabl:on")) return false;
-    if (WaitValue("cabl:status", "running", 8s)) return true;
+    if (ConfigureStrength()) return true;
     if (!Latest() || Clock::now() >= deadline) return false;
-    // The Luna trace accepted on but never confirmed running. Reset that
-    // asynchronous transition before ONE retry; do not merely queue another on.
-    // Keep the original overall deadline and abandon superseded selections.
-    Log("CABL start unconfirmed; normalizing through off before one retry");
+    // Recover one failed configuration through off, preserving the overall
+    // deadline and cancellation. A verified paused strength needs no restart.
+    Log("CABL configuration unconfirmed; normalizing through off before one retry");
     if (!Command("cabl:off") ||
         !WaitValue("cabl:status", "stopped", 8s, 2500ms)) return false;
-    return Latest() && Command("cabl:on") &&
-            WaitValue("cabl:status", "running", 8s);
+    return Latest() && ConfigureStrength();
 }
 bool Apply() {
     if (!WaitValue("cabl:support", "Success", 10s)) return false;
     const auto status = Call("cabl:status");
     if (requested == "off") {
-        if (status.Has("stopped") && !drainPrevious) return true;
-        return Command("cabl:off") && WaitValue("cabl:status", "stopped", 8s,
-                drainPrevious ? 2500ms : 0ms);
+        // Stopped processing can mean an enabled feature paused at low
+        // brightness. Always disarm it explicitly so it cannot resume later.
+        return Command("cabl:off") &&
+                WaitValue("cabl:status", "stopped", 8s, 2500ms);
     }
     if (allowNoop && status.Has("running") && Call("cabl:get").Has(requested)) return true;
     // Normalize before changing strength. In our device trial, stopping took
@@ -195,8 +211,7 @@ bool Apply() {
     if ((drainPrevious || !status.Has("stopped")) &&
         (!Command("cabl:off") || !WaitValue("cabl:status", "stopped", 8s,
                 drainPrevious ? 2500ms : 0ms))) return false;
-    if (!Start()) return false;
-    return Command("cabl:set " + requested) && WaitValue("cabl:get", requested, 8s);
+    return Start();
 }
 }  // namespace
 
