@@ -11,7 +11,7 @@ key A {
     base:                               'a'
     shift, capslock:                    'A'
     alt, lalt:                          '#'
-    sym:                                '='
+    sym:                                '\u007e'
 }
 
 key B {
@@ -139,7 +139,7 @@ key Q {
     base:                               'q'
     shift, capslock:                    'Q'
     alt, lalt:                          '*'
-    sym:                                '~'
+    sym:                                '\u003d'
 }
 
 key R {
@@ -187,7 +187,7 @@ key W {
     base:                               'w'
     shift, capslock:                    'W'
     alt, lalt:                          '7'
-    sym:                                '`'
+    sym:                                '\u00a5'
 }
 
 key X {
@@ -211,7 +211,7 @@ key Z {
     base:                               'z'
     shift, capslock:                    'Z'
     alt, lalt:                          '1'
-    sym:                                '\u00A5'
+    sym:                                '\u0060'
 }
 
 key 0 {
