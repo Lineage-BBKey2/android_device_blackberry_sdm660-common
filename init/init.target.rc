@@ -54,8 +54,7 @@ on fs
     restorecon_recursive /mnt/vendor/persist
     write /sys/kernel/boot_adsp/boot 1
 
-# Read keyboard layout from traceability partition and switch keypad device name
-    exec - root root -- /vendor/bin/sh /vendor/bin/init.keypad.sh
+# Hardware family is applied below after persistent properties are loaded.
 
 on post-fs
     start vendor.qseecomd
@@ -65,6 +64,10 @@ on init
     write /sys/module/qpnp_rtc/parameters/poweron_alarm 1
 
 on post-fs-data
+    # The platform post-fs-data action loads persistent properties first.
+    # Complete this synchronously before zygote opens the input device.
+    exec - root root -- /vendor/bin/init.keypad.sh
+
     mkdir /data/tombstones/modem 0771 system system
     mkdir /data/tombstones/lpass 0771 system system
     mkdir /data/tombstones/wcnss 0771 system system
