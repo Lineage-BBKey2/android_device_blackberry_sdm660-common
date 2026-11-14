@@ -54,3 +54,6 @@ vendor.display.cabl.state        u:object_r:vendor_bb_cabl_state_prop:s0 exact e
 
 # QTI A2DP trial
 ro.vendor.audio.qti_a2dp_offload u:object_r:vendor_audio_qti_a2dp_prop:s0 exact bool
+
+# Key2 MGLRU opt-in (default off)
+persist.vendor.key2.mglru.enabled u:object_r:vendor_key2_mglru_prop:s0 exact enum 0 1

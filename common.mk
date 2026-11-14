@@ -518,3 +518,7 @@ PRODUCT_PACKAGES += \
 # Apply the saved content-adaptive backlight choice through the vendor client.
 PRODUCT_SOONG_NAMESPACES += $(COMMON_PATH)
 PRODUCT_PACKAGES += cabl-mode
+
+# Key2 MGLRU opt-in (default off)
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/init/key2-mglru.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/key2-mglru.rc
