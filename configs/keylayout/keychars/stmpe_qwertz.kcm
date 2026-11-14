@@ -203,7 +203,7 @@ key Y {
     base:                               'y'
     shift, capslock:                    'Y'
     alt, lalt:                          '7'
-    sym:                                ']'
+    sym:                                '\u00a5'
 }
 
 key Z {
@@ -211,7 +211,7 @@ key Z {
     base:                               'z'
     shift, capslock:                    'Z'
     alt, lalt:                          ')'
-    sym:                                '\u00A5'
+    sym:                                '\u005d'
 }
 
 key 0 {

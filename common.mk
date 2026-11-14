@@ -176,6 +176,9 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0.vendor
 
 # Keyboard
+PRODUCT_PACKAGES += \
+    BlackBerryKeyboardLayouts
+
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(COMMON_PATH)/configs/keylayout/keychars,$(TARGET_COPY_OUT_VENDOR)/usr/keychars/) \
     $(call find-copy-subdir-files,*,$(COMMON_PATH)/configs/keylayout/keylayout/,$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/) \
