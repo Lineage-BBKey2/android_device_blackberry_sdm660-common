@@ -23,6 +23,9 @@
          autodetected from the Configuration. -->
     <bool name="config_showNavigationBar">false</bool>
 
+    <!-- Expose the sensor guard on Athena and Luna. The secure setting defaults to off. -->
+    <bool name="config_enableKey2CollectionlibSensorGuard">true</bool>
+
     <!-- Indicate whether to allow the device to suspend when the screen is off
          due to the proximity sensor.  This resource should only be set to true
          if the sensor HAL correctly handles the proximity sensor as a wake-up source.
