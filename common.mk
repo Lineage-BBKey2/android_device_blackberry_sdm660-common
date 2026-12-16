@@ -525,3 +525,6 @@ PRODUCT_PACKAGES += cabl-mode
 # Key2 MGLRU opt-in (default off)
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/init/key2-mglru.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/key2-mglru.rc
+
+# Clear the BlackBerry VTNVFS recovery request before a confirmed system reboot.
+PRODUCT_PACKAGES += blackberry_recovery_bcb_clear
