@@ -100,8 +100,6 @@ ndk::ScopedAStatus Lights::getLights(std::vector<HwLight>* lights) {
 // device methods
 void Lights::setLightLocked(const HwLightState& state) {
     uint32_t alpha, red, green, blue;
-    uint32_t blink;
-    bool rc = true;
 
     // Extract brightness from AARRGGBB
     alpha = (state.color >> 24) & 0xFF;
@@ -116,53 +114,55 @@ void Lights::setLightLocked(const HwLightState& state) {
         blue = (blue * alpha) / 0xFF;
     }
 
-    blink = (state.flashOnMs != 0 && state.flashOffMs != 0);
+    const bool pulse = (state.flashMode == FlashMode::HARDWARE ||
+                        state.flashMode == FlashMode::TIMED) &&
+                       state.flashOnMs > 0 && state.flashOffMs > 0;
+    const uint32_t levels[] = {red, green, blue};
+    constexpr led_type channels[] = {RED, GREEN, BLUE};
 
-    switch (state.flashMode) {
-        case FlashMode::HARDWARE:
-        case FlashMode::TIMED:
-            if (blink) {
-                /* Push framework-supplied timing to kernel before enabling
-                 * breath. The qti-tri-led driver translates delay_on/off (ms)
-                 * into a smooth-fade ramp step, replacing the DT default. */
-                if (mWhiteLed) {
-                    setLedDelay(mLedUseRedAsWhite ? RED : WHITE,
-                                state.flashOnMs, state.flashOffMs);
-                } else {
-                    if (!!red)
-                        setLedDelay(RED, state.flashOnMs, state.flashOffMs);
-                    if (!!green)
-                        setLedDelay(GREEN, state.flashOnMs, state.flashOffMs);
-                    if (!!blue)
-                        setLedDelay(BLUE, state.flashOnMs, state.flashOffMs);
-                }
+    if (pulse && mWhiteLed) {
+        const led_type led = mLedUseRedAsWhite ? RED : WHITE;
+        setLedDelay(led, state.flashOnMs, state.flashOffMs);
+        if (setLedBreath(led, 1)) {
+            return;
+        }
+    } else if (pulse) {
+        const uint32_t rgb = (red << 16) | (green << 8) | blue;
+        if (rgb != 0) {
+            const std::string request = "rgb " + std::to_string(rgb) + " " +
+                    std::to_string(state.flashOnMs) + " " + std::to_string(state.flashOffMs);
+            if (WriteStringToFile(request, led_paths[RED] + "breath")) {
+                return;
             }
-            if (mWhiteLed) {
-                rc = setLedBreath(mLedUseRedAsWhite ? RED : WHITE, blink);
-            } else {
-                if (!!red)
-                    rc = setLedBreath(RED, blink);
-                if (!!green)
-                    rc &= setLedBreath(GREEN, blink);
-                if (!!blue)
-                    rc &= setLedBreath(BLUE, blink);
+        }
+
+        bool applied = true;
+        // Drop unused channels before the driver starts synchronized ramps.
+        for (const auto led : channels) {
+            if (levels[led] == 0) {
+                applied &= setLedBrightness(led, 0);
             }
-            if (rc)
-                break;
-            FALLTHROUGH_INTENDED;
-        case FlashMode::NONE:
-        default:
-            if (mWhiteLed) {
-                rc = setLedBrightness(RED, RgbaToBrightness(state.color));
-            } else {
-                rc = setLedBrightness(RED, red);
-                rc &= setLedBrightness(GREEN, green);
-                rc &= setLedBrightness(BLUE, blue);
+        }
+        for (const auto led : channels) {
+            if (levels[led] != 0) {
+                setLedDelay(led, state.flashOnMs, state.flashOffMs);
+                applied &= WriteStringToFile("level " + std::to_string(levels[led]),
+                                             led_paths[led] + "breath");
             }
-            break;
+        }
+        if (applied) {
+            return;
+        }
+        // Keep the requested color if the kernel cannot apply a ramp.
     }
 
-    return;
+    if (mWhiteLed) {
+        setLedBrightness(RED, RgbaToBrightness(state.color));
+    } else {
+        for (const auto led : channels) {
+            setLedBrightness(led, levels[led]);
+        }
+    }
 }
 
 bool Lights::setLedBreath(led_type led, uint32_t value) {

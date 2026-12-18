@@ -315,6 +315,7 @@ PRODUCT_PACKAGES += \
     Sdm660CarrierConfigOverlay \
     Sdm660DialerOverlay \
     Sdm660FrameworksOverlay \
+    Sdm660LineagePartsOverlay \
     Sdm660LineageSDKOverlay \
     Sdm660SystemUIOverlay \
     Sdm660SettingsOverlay \

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.lineageos.lineageparts.overlay.blackberry">
+    <overlay
+        android:isStatic="true"
+        android:targetPackage="org.lineageos.lineageparts" />
+</manifest>
