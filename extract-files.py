@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import hashlib
 from pathlib import Path
 from runpy import run_path
 
@@ -50,6 +51,57 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_vendor_suffix,
 }
 
+def fixup_time_daemon(_ctx, _file, file_path, *args, **kwargs):
+    # The Qualcomm time daemon passes an uninitialized socklen_t to
+    # accept(), which can cause EINVAL and prevent time persistence.
+    # The returned peer address is unused, so use accept(fd, NULL, NULL).
+    path = Path(file_path)
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+
+    original_sha256 = (
+        '007abcd14a1a6bb91291c94cbaecb5cb6'
+        'dce9bbb80e7657422086e1ed0f1956d'
+    )
+    patched_sha256 = (
+        'cd18c90fc9a5c1b5deb2338573987b2fb'
+        '69a510b2008f79fa5289e699a07fbe7'
+    )
+
+    # Allow extraction from an already corrected LineageOS build.
+    if digest == patched_sha256:
+        return
+
+    if digest != original_sha256:
+        raise RuntimeError(
+            f'time_daemon: unexpected SHA-256: {digest}'
+        )
+
+    offset = 0x3bc4
+
+    # add x1, sp, #16
+    # sub x2, x29, #72
+    old = bytes.fromhex('e1 43 00 91 a2 23 01 d1')
+
+    # mov x1, xzr
+    # mov x2, xzr
+    new = bytes.fromhex('e1 03 1f aa e2 03 1f aa')
+
+    if data[offset:offset + len(old)] != old:
+        raise RuntimeError(
+            'time_daemon: unexpected original instructions'
+        )
+
+    patched = data[:offset] + new + data[offset + len(old):]
+
+    if hashlib.sha256(patched).hexdigest() != patched_sha256:
+        raise RuntimeError(
+            'time_daemon: patched checksum mismatch'
+        )
+
+    path.write_bytes(patched)
+
+
 blob_fixups: blob_fixups_user_type = {
     ('vendor/lib/vendor.qti.hardware.qteeconnector@1.0.so',
      'vendor/lib64/vendor.qti.hardware.qteeconnector@1.0.so',
@@ -66,6 +118,9 @@ blob_fixups: blob_fixups_user_type = {
     # Filter UNKNOWN entries without discarding a later valid IWLAN network.
     'vendor/lib64/libril-qc-hal-qmi.so': blob_fixup()
         .call(fixup_iwlan_network_list, need_tmp_dir=False),
+    # Fix uninitialized accept() address length in Qualcomm time daemon.
+    'vendor/bin/time_daemon': blob_fixup()
+        .call(fixup_time_daemon, need_tmp_dir=False),
     'system_ext/lib64/lib-imscamera.so': blob_fixup()
         .add_needed('libgui_shim.so'),
     'system_ext/lib64/lib-imsvideocodec.so': blob_fixup()
